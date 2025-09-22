@@ -47,15 +47,27 @@ build:
     context: src/frontend
   - image: adservice
     context: src/adservice
+  - image: mcpserver
+    context: src/mcp-server
   tagPolicy:
     gitCommit: {}
   local:
     useDockerCLI: true
     useBuildkit: true
 manifests:
-  kustomize:
-    paths:
-    - kubernetes-manifests
+  rawYaml:
+    - ./kubernetes-manifests/adservice.yaml
+    - ./kubernetes-manifests/cartservice.yaml
+    - ./kubernetes-manifests/checkoutservice.yaml
+    - ./kubernetes-manifests/currencyservice.yaml
+    - ./kubernetes-manifests/emailservice.yaml
+    - ./kubernetes-manifests/frontend.yaml
+    - ./kubernetes-manifests/loadgenerator.yaml
+    - ./kubernetes-manifests/mcp-server.yaml
+    - ./kubernetes-manifests/paymentservice.yaml
+    - ./kubernetes-manifests/productcatalogservice.yaml
+    - ./kubernetes-manifests/recommendationservice.yaml
+    - ./kubernetes-manifests/shippingservice.yaml
 deploy:
   kubectl: {}
 # "gcb" profile allows building and pushing the images
